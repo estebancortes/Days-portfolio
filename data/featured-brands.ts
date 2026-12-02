@@ -20,6 +20,7 @@ export const moreBrands: ReadonlyArray<readonly [string, string | null, number]>
   ["Atopskins", "atopskins-mark.png", 2.68],
   ["EFE", "efe.png", 4.87],
   ["Veyes Beauty", "veyes-beauty.png", 3.91],
+  ["SHE·SAID·YES", "she-said-yes.png", 8.09],
   ["WiWiLINK", null, 0],
   ["glow.m", null, 0]
 ];

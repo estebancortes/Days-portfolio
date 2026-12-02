@@ -231,6 +231,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .logo-text { font-size: calc(var(--mark) * .62); font-weight: 600; letter-spacing: .03em; line-height: 1; color: var(--ink); white-space: nowrap; }
 .brands-note { margin: 14px auto 0; padding: 0 20px; font-size: 12px; color: var(--ink-soft); }
 
+/* Kind words: real brand feedback on cream cards, quoted exactly. */
+.kind-words { max-width: 1240px; margin: clamp(96px, 10vw, 150px) auto 0; padding: 0 clamp(16px, 3vw, 40px); }
+.quotes {
+  list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(14px, 1.6vw, 22px);
+  text-align: left;
+}
+.quotes li { display: flex; }
+.quote {
+  position: relative; flex: 1; margin: 0; display: flex; flex-direction: column; gap: 26px;
+  padding: clamp(28px, 3vw, 40px); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-sm);
+}
+.quote::before {
+  content: "\201C"; display: block; height: .42em; margin-bottom: -4px;
+  font-family: var(--font-display), Georgia, serif; font-size: 5.5rem; line-height: .9; color: var(--accent);
+}
+.quote blockquote { flex: 1; margin: 0; }
+.quote blockquote p { margin: 0; font-family: var(--font-display), Georgia, serif; font-size: clamp(1.4rem, 1.75vw, 1.75rem); line-height: 1.22; color: var(--ink); text-wrap: pretty; }
+.quote figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+.quote-name { font-size: 15px; font-weight: 600; }
+.quote-brand { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); text-align: right; }
+
 /* ---------- Portfolio ---------- */
 .pocket { position: absolute; z-index: 6; top: calc(clamp(210px, 24vw, 340px) * -.42); right: clamp(-28px, -1.4vw, -8px); width: clamp(210px, 24vw, 340px); height: auto; filter: var(--object-shadow); pointer-events: none; }
 .work {
@@ -423,9 +445,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .marquee--names { --mark: 28px; }
 
   .work { padding: 56px 16px 40px; }
-  .filters { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: 26px -16px 28px; padding: 0 16px; }
-  .filters::-webkit-scrollbar { display: none; }
+  .filters { gap: 6px; margin: 26px auto 28px; }
   .filter { flex: none; }
+  .quote { gap: 18px; }
   .rail-window { margin: 0 -16px; }
   .film-rail { padding: 6px 16px 14px; scroll-padding-inline: 16px; scroll-snap-type: x mandatory; }
   .film { flex-basis: 70vw; scroll-snap-align: start; }
@@ -473,6 +495,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .filter[aria-pressed=true] { animation: pop .45s var(--ease); }
 @keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
 .logo-tile { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.quote { transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.quote::before { transition: transform .5s var(--ease); transform-origin: left bottom; }
 .film-play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255, 248, 236, .9); opacity: 0; pointer-events: none; }
 @keyframes ripple { from { transform: scale(1); opacity: .9; } to { transform: scale(1.75); opacity: 0; } }
 @media (hover: hover) {
@@ -483,6 +507,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .contact-email:hover svg { transform: translate(4px, -4px); }
   .nav-links a:not(.nav-cta):hover::after { transform: scaleX(1); transform-origin: left; }
   .logo-tile:hover { transform: translateY(-5px) rotate(-1.5deg); box-shadow: var(--shadow-md); }
+  .quote:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+  .quote:hover::before { transform: rotate(-8deg) scale(1.08); }
   .film-cover:hover .film-play::after { animation: ripple 1.3s var(--ease) infinite; }
 }
 @media (hover: none) {
@@ -499,6 +525,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .marquee-row[aria-hidden],   .receiver { animation: none; }
   .contact-title { --draw: 1 !important; }
   .filter[aria-pressed=true], .film-play::after { animation: none !important; }
-  .button svg, .icon-button svg, .pill-icon, .contact-email svg, .logo-tile, .nav-links a::after { transition: none; }
+  .button svg, .icon-button svg, .pill-icon, .contact-email svg, .logo-tile, .nav-links a::after, .quote, .quote::before { transition: none; }
   .film-cover::before, .film-play, .button, .pill, .icon-button { transition: none; }
 }

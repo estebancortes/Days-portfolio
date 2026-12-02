@@ -2,6 +2,7 @@
 
 import { moreBrands, partners } from "@/data/featured-brands";
 import { copy, type Lang } from "@/data/copy";
+import { testimonials } from "@/data/testimonials";
 
 export function BrandStrip({ lang = "en" }: { lang?: Lang }) {
   const t = copy[lang].brands;
@@ -47,6 +48,23 @@ export function BrandStrip({ lang = "en" }: { lang?: Lang }) {
         ))}
       </div>
       <p className="brands-note">{t.note}</p>
+
+      <section className="kind-words" aria-labelledby="kind-words-title">
+        <div className="section-head" data-reveal>
+          <p className="eyebrow">{t.kindEyebrow}</p>
+          <h2 id="kind-words-title">{t.kindTitle}</h2>
+        </div>
+        <ul className="quotes" aria-label={t.kindAria}>
+          {testimonials.map(([quote, name, brand]) => (
+            <li key={brand} data-reveal>
+              <figure className="quote">
+                <blockquote lang="en"><p>{quote}</p></blockquote>
+                <figcaption><span className="quote-name">{name}</span><span className="quote-brand">{brand}</span></figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }

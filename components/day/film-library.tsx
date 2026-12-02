@@ -15,8 +15,8 @@ gsap.registerPlugin(ScrollTrigger);
 // Instagram blocks playback for this archived GRWM.
 const playableFilms = films.filter(([id]) => id !== "Dfned_mS3at");
 const covers = new Set(availableCovers);
-const groups = ["UGC", "Color", "Tutorial", "Transformation", "Utah", "Original films"];
-const filters = [["UGC"], ["Color", "Transformation"], ["Tutorial"], ["Utah"], ["Original films"]] as const;
+const groups = ["Scripted UGC", "Playful"];
+const filters = [["Scripted UGC"], ["Playful"]] as const;
 type Film = typeof films[number];
 
 // Only show play counts that help the pitch; small numbers on brand posts undersell the work.
