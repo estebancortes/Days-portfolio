@@ -233,12 +233,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Kind words: real brand feedback on cream cards, quoted exactly. */
 .kind-words { max-width: 1240px; margin: clamp(96px, 10vw, 150px) auto 0; padding: 0 clamp(16px, 3vw, 40px); }
-.quotes {
-  list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(14px, 1.6vw, 22px);
-  text-align: left;
-}
-.quotes li { display: flex; }
+.quote-carousel { max-width: 880px; margin: clamp(36px, 4vw, 56px) auto 0; text-align: left; }
+/* Every quote sits in the same grid cell, so the card keeps the height of the longest one and nothing jumps. */
+.quote-stage { display: grid; }
+.quote-stage > .quote { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .6s var(--ease), transform .6s var(--ease), visibility 0s linear .6s; }
+.quote-stage > .quote[data-active] { opacity: 1; visibility: visible; transform: none; transition: opacity .6s var(--ease), transform .6s var(--ease), visibility 0s; }
+.quote-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 24px; }
+.quote-dots { display: flex; gap: 8px; }
+.quote-dot { position: relative; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 999px; background: rgba(75, 26, 38, .2); cursor: pointer; transition: width .5s var(--ease), background .3s var(--ease); }
+.quote-dot::after { content: ""; position: absolute; inset: -10px -4px; }
+.quote-dot[aria-current=true] { width: 46px; background: rgba(75, 26, 38, .16); }
+.quote-timer { position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform-origin: left; animation: quote-timer 7s linear forwards; }
+@keyframes quote-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.quote-carousel:hover .quote-timer, .quote-carousel:focus-within .quote-timer { animation-play-state: paused; }
 .quote {
   position: relative; flex: 1; margin: 0; display: flex; flex-direction: column; gap: 26px;
   padding: clamp(28px, 3vw, 40px); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-sm);
@@ -248,7 +255,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-family: var(--font-display), Georgia, serif; font-size: 5.5rem; line-height: .9; color: var(--accent);
 }
 .quote blockquote { flex: 1; margin: 0; }
-.quote blockquote p { margin: 0; font-family: var(--font-display), Georgia, serif; font-size: clamp(1.4rem, 1.75vw, 1.75rem); line-height: 1.22; color: var(--ink); text-wrap: pretty; }
+.quote blockquote p { margin: 0; font-family: var(--font-display), Georgia, serif; font-size: clamp(1.6rem, 2.6vw, 2.5rem); line-height: 1.22; color: var(--ink); text-wrap: pretty; }
 .quote figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
 .quote-name { font-size: 15px; font-weight: 600; }
 .quote-brand { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); text-align: right; }
@@ -495,7 +502,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .filter[aria-pressed=true] { animation: pop .45s var(--ease); }
 @keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
 .logo-tile { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
-.quote { transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .quote::before { transition: transform .5s var(--ease); transform-origin: left bottom; }
 .film-play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255, 248, 236, .9); opacity: 0; pointer-events: none; }
 @keyframes ripple { from { transform: scale(1); opacity: .9; } to { transform: scale(1.75); opacity: 0; } }
@@ -507,8 +513,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .contact-email:hover svg { transform: translate(4px, -4px); }
   .nav-links a:not(.nav-cta):hover::after { transform: scaleX(1); transform-origin: left; }
   .logo-tile:hover { transform: translateY(-5px) rotate(-1.5deg); box-shadow: var(--shadow-md); }
-  .quote:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
-  .quote:hover::before { transform: rotate(-8deg) scale(1.08); }
+  .quote-carousel:hover .quote::before { transform: rotate(-8deg) scale(1.08); }
+  .quote-dot:not([aria-current=true]):hover { background: rgba(75, 26, 38, .4); }
   .film-cover:hover .film-play::after { animation: ripple 1.3s var(--ease) infinite; }
 }
 @media (hover: none) {
@@ -525,6 +531,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .marquee-row[aria-hidden],   .receiver { animation: none; }
   .contact-title { --draw: 1 !important; }
   .filter[aria-pressed=true], .film-play::after { animation: none !important; }
-  .button svg, .icon-button svg, .pill-icon, .contact-email svg, .logo-tile, .nav-links a::after, .quote, .quote::before { transition: none; }
+  .button svg, .icon-button svg, .pill-icon, .contact-email svg, .logo-tile, .nav-links a::after, .quote, .quote::before, .quote-stage > .quote, .quote-dot { transition: none; }
+  .quote-timer { animation: none; transform: scaleX(1); }
   .film-cover::before, .film-play, .button, .pill, .icon-button { transition: none; }
 }

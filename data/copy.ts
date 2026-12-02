@@ -30,7 +30,11 @@ export const copy = {
       note: "Logos belong to their owners and identify past collaborations.",
       kindEyebrow: "Kind words from brands",
       kindTitle: "What are brands saying about my work?",
-      kindAria: "Feedback from brands"
+      kindAria: "Feedback from brands",
+      kindPrev: "Previous feedback",
+      kindNext: "Next feedback",
+      kindShow: (brand: string) => `Show feedback from ${brand}`,
+      kindSlide: (i: number, n: number) => `${i} of ${n}`
     },
     work: {
       eyebrow: "Selected work",
@@ -81,7 +85,11 @@ export const copy = {
       note: "Los logos pertenecen a sus marcas y corresponden a colaboraciones anteriores.",
       kindEyebrow: "Lo que dicen las marcas",
       kindTitle: "¿Qué opinan las marcas de mi trabajo?",
-      kindAria: "Comentarios de las marcas"
+      kindAria: "Comentarios de las marcas",
+      kindPrev: "Comentario anterior",
+      kindNext: "Siguiente comentario",
+      kindShow: (brand: string) => `Ver el comentario de ${brand}`,
+      kindSlide: (i: number, n: number) => `${i} de ${n}`
     },
     work: {
       eyebrow: "Mi trabajo",

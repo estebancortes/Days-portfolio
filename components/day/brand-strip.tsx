@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { moreBrands, partners } from "@/data/featured-brands";
 import { copy, type Lang } from "@/data/copy";
 import { testimonials } from "@/data/testimonials";
@@ -54,17 +56,49 @@ export function BrandStrip({ lang = "en" }: { lang?: Lang }) {
           <p className="eyebrow">{t.kindEyebrow}</p>
           <h2 id="kind-words-title">{t.kindTitle}</h2>
         </div>
-        <ul className="quotes" aria-label={t.kindAria}>
-          {testimonials.map(([quote, name, brand]) => (
-            <li key={brand} data-reveal>
-              <figure className="quote">
-                <blockquote lang="en"><p>{quote}</p></blockquote>
-                <figcaption><span className="quote-name">{name}</span><span className="quote-brand">{brand}</span></figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
+        <QuoteCarousel lang={lang} />
       </section>
     </section>
+  );
+}
+
+// One quote at a time. A thin bar under the active dot fills over seven seconds and moves to the next quote
+// when it ends, so pausing the bar (hover, keyboard focus) pauses the rotation. With reduced motion the bar
+// doesn't run and quotes change only when clicked.
+function QuoteCarousel({ lang }: { lang: Lang }) {
+  const t = copy[lang].brands;
+  const [index, setIndex] = useState(0);
+  const count = testimonials.length;
+  const go = (i: number) => setIndex((i + count) % count);
+  return (
+    <div className="quote-carousel" data-reveal role="region" aria-roledescription="carousel" aria-label={t.kindAria}>
+      <div className="quote-stage">
+        {testimonials.map(([quote, name, brand], i) => (
+          <figure
+            key={brand}
+            className="quote"
+            data-active={i === index || undefined}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={t.kindSlide(i + 1, count)}
+            aria-hidden={i !== index || undefined}
+          >
+            <blockquote lang="en"><p>{quote}</p></blockquote>
+            <figcaption><span className="quote-name">{name}</span><span className="quote-brand">{brand}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="quote-controls">
+        <button type="button" className="icon-button" aria-label={t.kindPrev} onClick={() => go(index - 1)}><ArrowLeft size={18} /></button>
+        <div className="quote-dots">
+          {testimonials.map(([, , brand], i) => (
+            <button key={brand} type="button" className="quote-dot" aria-label={t.kindShow(brand)} aria-current={i === index || undefined} onClick={() => go(i)}>
+              {i === index && <span className="quote-timer" onAnimationEnd={() => go(index + 1)} />}
+            </button>
+          ))}
+        </div>
+        <button type="button" className="icon-button" aria-label={t.kindNext} onClick={() => go(index + 1)}><ArrowRight size={18} /></button>
+      </div>
+    </div>
   );
 }
