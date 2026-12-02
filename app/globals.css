@@ -250,11 +250,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: relative; flex: 1; margin: 0; display: flex; flex-direction: column; gap: 26px;
   padding: clamp(28px, 3vw, 40px); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-sm);
 }
-.quote::before {
-  content: "\201C"; display: block; height: .42em; margin-bottom: -4px;
-  font-family: var(--font-display), Georgia, serif; font-size: 5.5rem; line-height: .9; color: var(--accent);
-}
 .quote blockquote { flex: 1; margin: 0; }
+.quote blockquote p::before { content: "\201C"; color: var(--accent); }
+.quote blockquote p::after { content: "\201D"; margin-left: .03em; color: var(--accent); }
 .quote blockquote p { margin: 0; font-family: var(--font-display), Georgia, serif; font-size: clamp(1.6rem, 2.6vw, 2.5rem); line-height: 1.22; color: var(--ink); text-wrap: pretty; }
 .quote figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
 .quote-name { font-size: 15px; font-weight: 600; }
@@ -502,7 +500,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .filter[aria-pressed=true] { animation: pop .45s var(--ease); }
 @keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
 .logo-tile { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
-.quote::before { transition: transform .5s var(--ease); transform-origin: left bottom; }
 .film-play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255, 248, 236, .9); opacity: 0; pointer-events: none; }
 @keyframes ripple { from { transform: scale(1); opacity: .9; } to { transform: scale(1.75); opacity: 0; } }
 @media (hover: hover) {
@@ -513,7 +510,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .contact-email:hover svg { transform: translate(4px, -4px); }
   .nav-links a:not(.nav-cta):hover::after { transform: scaleX(1); transform-origin: left; }
   .logo-tile:hover { transform: translateY(-5px) rotate(-1.5deg); box-shadow: var(--shadow-md); }
-  .quote-carousel:hover .quote::before { transform: rotate(-8deg) scale(1.08); }
   .quote-dot:not([aria-current=true]):hover { background: rgba(75, 26, 38, .4); }
   .film-cover:hover .film-play::after { animation: ripple 1.3s var(--ease) infinite; }
 }
@@ -531,7 +527,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .marquee-row[aria-hidden],   .receiver { animation: none; }
   .contact-title { --draw: 1 !important; }
   .filter[aria-pressed=true], .film-play::after { animation: none !important; }
-  .button svg, .icon-button svg, .pill-icon, .contact-email svg, .logo-tile, .nav-links a::after, .quote, .quote::before, .quote-stage > .quote, .quote-dot { transition: none; }
+  .button svg, .icon-button svg, .pill-icon, .contact-email svg, .logo-tile, .nav-links a::after, .quote, .quote-stage > .quote, .quote-dot { transition: none; }
   .quote-timer { animation: none; transform: scaleX(1); }
   .film-cover::before, .film-play, .button, .pill, .icon-button { transition: none; }
 }
