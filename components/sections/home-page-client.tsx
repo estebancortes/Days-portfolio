@@ -40,9 +40,10 @@ export function HomePageClient({ lang = "en" }: { lang?: Lang }) {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+      // The hero starts hidden in CSS (globals.css, "html.js"), so the server-rendered title never shows before this runs.
       intro
-        .fromTo(".hero-media", { clipPath: "inset(6% 6% 6% 6% round 22px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.3, clearProps: "clipPath" })
-        .from(".hero-copy > *", { y: 28, opacity: 0, duration: .9, stagger: .08 }, "<.2");
+        .to(".hero-media", { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.3 })
+        .to(".hero-copy > *", { y: 0, opacity: 1, duration: .9, stagger: .08 }, "<.2");
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach(el => {
         gsap.from(el, { y: 48, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });

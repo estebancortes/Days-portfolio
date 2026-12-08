@@ -160,6 +160,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .hero-name { margin: 0 0 22px -.04em; font-size: clamp(4.6rem, 11.6vw, 12.5rem); line-height: .8; }
 .hero-role { margin: 0 0 34px; max-width: 30ch; text-wrap: balance; font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.45; color: var(--ink-soft); }
+/* Hero intro starting point. The intro animation in home-page-client reveals it; if scripts fail, the fallback
+   animation shows it after 4 s. Without scripts (no "js" class) or with reduced motion it is visible at once. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hero-media { clip-path: inset(6% 6% 6% 6% round 22px); animation: hero-fallback 0s 4s forwards; }
+  html.js .hero-copy > * { opacity: 0; transform: translateY(28px); animation: hero-fallback 0s 4s forwards; }
+}
+@keyframes hero-fallback { to { opacity: 1; transform: none; clip-path: none; } }
 /* Objects: big, raised cut-outs that sit across the seams between sections. */
 .clip {
   position: absolute; z-index: 6; left: 50%; bottom: 0;
