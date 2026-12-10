@@ -11,15 +11,16 @@ export const copy = {
     heroVideo: "Dayana showing her copper hair by a lake in autumn",
     about: {
       photo: "Dayana among the red rocks of southern Utah",
-      stats: { followers: "Followers", views: "Views", viewsValue: "Millions", years: "Years in copper" },
+      // TikTok and Instagram added together. Views: TikTok 1M (Nov 11 – Dec 8, 2026) + Instagram 583K (Nov 9 – Dec 9).
+      // Followers: TikTok 11.5K + Instagram 4.3K, December 2026. Update the numbers and the month together.
+      stats: { period: "TikTok + Instagram · Dec 2026", items: [["1.5M+", "Views in 30 days"], ["15K+", "Followers"]] as const },
       eyebrow: "About me",
       title: "Hi, brands!",
-      lede: "Let people see your product work before they ever buy it.",
+      lede: "UGC for beauty and haircare brands.",
       points: [
-        "I help beauty and haircare brands show exactly what their products do, in videos that feel like a recommendation from a friend, the kind viewers believe.",
-        "I’m a Colombian UGC creator filming in English and Spanish, and copper hair is my specialty: I’ve colored my own curly hair for more than ten years. I’ve created for L’Oréal Paris, YSL Beauty, SHEGLAM, TYMO, Wavytalk and more, across hair color, styling tools, makeup, skincare and eyewear.",
-        "Every video tells the whole story: the starting point, how the product goes on and the result in natural light. It feels native on TikTok and Instagram, and it’s ready to run as a paid ad.",
-        "Based in Salt Lake City, I also film first looks at Utah restaurants, spas and salons."
+        "I make short videos for your brand’s TikTok, Instagram and ads. I show how your product works from start to finish, so people see the result before they buy. They look like normal posts, not ads, and you can still run them as ads.",
+        "I can film in English or Spanish, so you can reach Latino customers in the US and Latin America with the same creator.",
+        "Hair is where I’m strongest. I’ve dyed my own curly hair copper for over ten years, so hair color and styling tools look natural in my hands."
       ],
       cta: "Let’s work together"
     },
@@ -66,15 +67,14 @@ export const copy = {
     heroVideo: "Dayana luciendo su cabello cobrizo junto a un lago en otoño",
     about: {
       photo: "Dayana entre las rocas rojas del sur de Utah",
-      stats: { followers: "Seguidores", views: "Vistas", viewsValue: "Millones", years: "Años de cobrizo" },
+      stats: { period: "TikTok + Instagram · dic 2026", items: [["1,5M+", "Vistas en 30 días"], ["15K+", "Seguidores"]] as const },
       eyebrow: "Sobre mí",
       title: "¡Hola, marcas!",
-      lede: "Que la gente vea tu producto en acción antes de comprarlo.",
+      lede: "UGC para marcas de belleza y cuidado del cabello.",
       points: [
-        "Ayudo a marcas de belleza y cuidado del cabello a mostrar lo que sus productos hacen de verdad, con videos que se sienten como la recomendación de una amiga, de esas en las que uno sí confía.",
-        "Soy creadora UGC colombiana, grabo en español y en inglés, y el cobrizo es lo mío: llevo más de diez años tiñendo mi propio cabello rizado. He creado contenido para L’Oréal Paris, YSL Beauty, SHEGLAM, TYMO, Wavytalk y más, en coloración, herramientas de peinado, maquillaje, skincare y gafas.",
-        "Cada video cuenta la historia completa: cómo empieza, cómo se aplica el producto y el resultado con luz natural. Se siente orgánico en TikTok e Instagram y queda listo para pautar como anuncio.",
-        "Vivo en Salt Lake City y también grabo para restaurantes, spas y salones de Utah, mostrándolos como en una primera visita."
+        "Hago videos cortos para el TikTok, el Instagram y los anuncios de tu marca. Muestro cómo funciona tu producto de principio a fin, para que la gente vea el resultado antes de comprar. Se ven como publicaciones normales, no como anuncios, y aun así puedes usarlos como anuncios.",
+        "Puedo grabar en español o en inglés, así llegas al público latino en Estados Unidos y en Latinoamérica con la misma creadora.",
+        "Donde más me luzco es en cabello. Llevo más de diez años tiñendo de cobrizo mi propio pelo rizado, así que los tintes y las herramientas de peinado se ven naturales en mis manos."
       ],
       cta: "Trabajemos juntos"
     },

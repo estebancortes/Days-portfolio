@@ -1,7 +1,7 @@
 export const creator = {
   name: "DAYPAEZ",
   fullName: "Dayana",
-  combinedFollowers: "14K",
+  combinedFollowers: "15K",
   role: "Content creator for beauty brands and local business",
   location: "Salt Lake City, Utah",
   email: "daypaezugc@gmail.com",

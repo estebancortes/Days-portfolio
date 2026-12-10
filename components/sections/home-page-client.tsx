@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, ArrowUpRight, Clapperboard, HeartHandshake, Mail, MapPin, Palette } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { FilmLibrary } from "@/components/day/film-library";
 import { BrandStrip } from "@/components/day/brand-strip";
 import { InstagramIcon, TikTokIcon } from "@/components/day/icons";
@@ -28,13 +28,25 @@ function ContactPills({ email = false }: { email?: boolean }) {
   );
 }
 
-// Written for the brands reading the page. Same arc as a strong UGC pitch: what she does for a brand,
-// why she is credible, how every video is made. Text lives in data/copy.ts in both languages.
-const pointIcons = [HeartHandshake, Palette, Clapperboard, MapPin];
+// Short, connected paragraphs in Day's voice: what she does for brands, then who she is and how she films.
+// Brands are shown in their own section. Text lives in data/copy.ts. Text lives in data/copy.ts.
 
 export function HomePageClient({ lang = "en" }: { lang?: Lang }) {
   const t = copy[lang];
   const root = useRef<HTMLElement>(null);
+  const heroVideo = useRef<HTMLVideoElement>(null);
+
+  // Safari refuses autoplay in Low Power Mode (and some users turn autoplay off). Then the hero keeps its still
+  // frame without Safari's play button, and the loop starts on the visitor's first tap, click or key press.
+  useEffect(() => {
+    const video = heroVideo.current;
+    if (!video) return;
+    const events = ["pointerdown", "touchend", "keydown"] as const;
+    const start = () => { video.play().then(stop, () => {}); };
+    const stop = () => events.forEach(e => window.removeEventListener(e, start));
+    video.play().catch(() => events.forEach(e => window.addEventListener(e, start, { passive: true })));
+    return stop;
+  }, []);
 
   useGSAP(() => {
     const media = gsap.matchMedia();
@@ -97,7 +109,7 @@ export function HomePageClient({ lang = "en" }: { lang?: Lang }) {
 
       <header id="top" className="panel hero">
         <div className="hero-media">
-          <video muted autoPlay loop playsInline disablePictureInPicture disableRemotePlayback preload="metadata" poster="/assets/films/hero-poster.jpg" src="/assets/films/hero.mp4" aria-label={t.heroVideo} />
+          <video ref={heroVideo} muted autoPlay loop playsInline disablePictureInPicture disableRemotePlayback preload="metadata" poster="/assets/films/hero-poster.jpg" src="/assets/films/hero.mp4" aria-label={t.heroVideo} />
         </div>
         <div className="hero-copy dotted">
           <h1 className="wordmark hero-name">{creator.name}</h1>
@@ -109,22 +121,21 @@ export function HomePageClient({ lang = "en" }: { lang?: Lang }) {
       <section id="about" className="panel about" aria-labelledby="about-title">
         <div className="about-media">
           <Image src="/assets/films/utah-portrait.jpg" alt={t.about.photo} fill quality={90} sizes="(max-width: 760px) 100vw, 46vw" className="about-photo" />
-          <dl className="stat-card">
-            <div><dt>{t.about.stats.followers}</dt><dd>{creator.combinedFollowers}</dd></div>
-            <div><dt>{t.about.stats.views}</dt><dd>{t.about.stats.viewsValue}</dd></div>
-            <div><dt>{t.about.stats.years}</dt><dd>10+</dd></div>
-          </dl>
+          {/* From her TikTok and Instagram dashboards. Update the numbers and the period together (data/copy.ts). */}
+          <div className="stat-card">
+            <p className="stat-period">{t.about.stats.period}</p>
+            <dl>
+              {t.about.stats.items.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            </dl>
+          </div>
         </div>
         <div className="about-copy" data-reveal>
           <p className="eyebrow">{t.about.eyebrow}</p>
           <h2 id="about-title">{t.about.title}</h2>
           <p className="lede">{t.about.lede}</p>
-          <ul className="points">
-            {t.about.points.map((text, i) => {
-              const Icon = pointIcons[i];
-              return <li key={i}><span className="point-icon"><Icon size={16} /></span><p>{text}</p></li>;
-            })}
-          </ul>
+          <div className="about-text">
+            {t.about.points.map(text => <p key={text}>{text}</p>)}
+          </div>
           <div className="about-foot">
             <p className="signature">Dayana</p>
             <a className="button" href="#contact">{t.about.cta} <ArrowRight size={16} /></a>
